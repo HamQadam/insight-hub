@@ -4,17 +4,16 @@ FROM node:20-alpine AS builder
 WORKDIR /app
 COPY . .
 
-# Accept environment variables as build arguments
+# Add build-time ENV vars with defaults (can be overridden by --build-arg)
 ARG AUTH_SECRET
 ARG AUTH_DISCORD_ID
 ARG AUTH_DISCORD_SECRET
 ARG DATABASE_URL
 
-# Set them as environment variables
-ENV AUTH_SECRET=$AUTH_SECRET
-ENV AUTH_DISCORD_ID=$AUTH_DISCORD_ID
-ENV AUTH_DISCORD_SECRET=$AUTH_DISCORD_SECRET
-ENV DATABASE_URL=$DATABASE_URL
+ENV AUTH_SECRET=$AUTH_SECRET \
+    AUTH_DISCORD_ID=$AUTH_DISCORD_ID \
+    AUTH_DISCORD_SECRET=$AUTH_DISCORD_SECRET \
+    DATABASE_URL=$DATABASE_URL
 
 RUN npm install
 RUN npm run build
